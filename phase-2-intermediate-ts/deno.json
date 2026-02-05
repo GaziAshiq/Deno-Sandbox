@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "tasks": {
+    "08": "deno run 08-generics/main.ts",
+    "09": "deno run 09-async-promises/main.ts",
+    "10": "deno run 10-error-handling/main.ts",
+    "11": "deno run 11-modules/main.ts",
+    "12": "deno run 12-advanced-types/main.ts",
+    "13": "deno run 13-functional-patterns/main.ts"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "imports": {},
+  "tasks": {
+    "19": "deno run --allow-net 19-hono-api/main.ts",
+    "20": "deno run 20-zod-validation/main.ts"
+  }
+}

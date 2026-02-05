@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "tasks": {
+    "14": "deno run --allow-all 14-deno-fundamentals/main.ts",
+    "15": "deno test 15-testing/",
+    "16": "deno run --allow-read --allow-write 16-cli-scripting/main.ts",
+    "17": "deno run --allow-net 17-http-web-apis/main.ts",
+    "18": "deno run --unstable-kv 18-deno-kv/main.ts"
+  }
+}

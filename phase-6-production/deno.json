@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "imports": {},
+  "tasks": {
+    "24": "deno run --allow-ffi --unstable-ffi 24-ffi-interop/main.ts",
+    "25": "deno run --allow-net 25-deno-deploy/main.ts",
+    "26": "deno run 26-monorepo/main.ts"
+  }
+}
