@@ -1,6 +1,4 @@
 {
-  "name": "@ashiq/deno-sandbox",
-  "version": "0.1.0",
   "compilerOptions": {
     "strict": true,
     "noUncheckedIndexedAccess": true
@@ -8,7 +6,8 @@
   "fmt": {
     "semiColons": true,
     "singleQuote": false,
-    "indentWidth": 2
+    "indentWidth": 2,
+    "exclude": ["*.md"]
   },
   "lint": {
     "rules": {
