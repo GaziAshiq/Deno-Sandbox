@@ -1,0 +1,31 @@
+{
+  "name": "@ashiq/deno-sandbox",
+  "version": "0.1.0",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "fmt": {
+    "semiColons": true,
+    "singleQuote": false,
+    "indentWidth": 2
+  },
+  "lint": {
+    "rules": {
+      "tags": ["recommended"]
+    }
+  },
+  "workspace": [
+    "./phase-1-core-ts",
+    "./phase-2-intermediate-ts",
+    "./phase-3-deno-runtime",
+    "./phase-4-real-apps",
+    "./phase-5-ai-engineering",
+    "./phase-6-production"
+  ],
+  "tasks": {
+    "check": "deno check **/*.ts",
+    "fmt": "deno fmt",
+    "lint": "deno lint"
+  }
+}
