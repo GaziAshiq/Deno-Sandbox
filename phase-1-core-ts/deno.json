@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "tasks": {
+    "01": "deno run 01-variables-types/main.ts",
+    "02": "deno run 02-functions/main.ts",
+    "03": "deno run 03-objects-interfaces/main.ts",
+    "04": "deno run 04-arrays-tuples/main.ts",
+    "05": "deno run 05-unions-narrowing/main.ts",
+    "06": "deno run 06-enums-constants/main.ts",
+    "07": "deno run 07-classes/main.ts"
+  }
+}
