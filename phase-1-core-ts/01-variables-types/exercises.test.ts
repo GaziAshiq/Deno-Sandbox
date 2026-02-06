@@ -1,137 +1,124 @@
-import { assertEquals, assertThrows } from "jsr:@std/assert";
+import { assertEquals } from "jsr:@std/assert";
 import {
-  buildQuery,
-  describeValue,
-  findUser,
-  formatCurrency,
-  getProperty,
-  getStatusMessage,
-  parseConfig,
-  safeJsonParse,
+  ex1_age,
+  ex1_balance,
+  ex1_isStudent,
+  ex1_username,
+  ex2a_middleName,
+  ex2b_nickname,
+  ex2c_user,
+  ex3_receipt,
+  ex4_type1,
+  ex4_type2,
+  ex4_type3,
+  ex4_type4,
+  ex4_type5,
+  ex5a_greeting,
+  ex5b_counter,
+  ex5c_numbers,
+  ex5d_mixed,
+  ex6a_looseEqual,
+  ex6b_strictEqual,
+  ex6c_nullZero,
 } from "./exercises.ts";
 
-// === 1. findUser ===
-Deno.test("findUser - returns name for existing user", () => {
-  assertEquals(findUser(1), "Alice");
-  assertEquals(findUser(2), "Bob");
+// === Exercise 1: Basic Types ===
+Deno.test("ex1 - username is a non-empty string", () => {
+  assertEquals(typeof ex1_username, "string");
+  assertEquals(ex1_username !== "TODO", true, "Replace TODO with your name");
+  assertEquals(ex1_username.length > 0, true);
 });
 
-Deno.test("findUser - returns empty string for user with empty name", () => {
-  assertEquals(findUser(3), ""); // Not null! Empty string is valid
+Deno.test("ex1 - age is a positive number", () => {
+  assertEquals(typeof ex1_age, "number");
+  assertEquals(ex1_age > 0, true, "Set your actual age");
 });
 
-Deno.test("findUser - returns null for non-existent user", () => {
-  assertEquals(findUser(999), null);
-  assertEquals(findUser(-1), null);
+Deno.test("ex1 - isStudent is a boolean", () => {
+  assertEquals(typeof ex1_isStudent, "boolean");
 });
 
-// === 2. describeValue ===
-Deno.test("describeValue - handles string", () => {
-  assertEquals(describeValue("hello"), "string: hello");
-  assertEquals(describeValue(""), "string: ");
+Deno.test("ex1 - balance is a number with decimals", () => {
+  assertEquals(typeof ex1_balance, "number");
+  assertEquals(ex1_balance !== 0, true, "Set a balance with decimals like 150.75");
 });
 
-Deno.test("describeValue - handles number", () => {
-  assertEquals(describeValue(42), "number: 42");
-  assertEquals(describeValue(0), "number: 0");
-  assertEquals(describeValue(-3.14), "number: -3.14");
-});
-
-Deno.test("describeValue - handles boolean", () => {
-  assertEquals(describeValue(true), "boolean: true");
-  assertEquals(describeValue(false), "boolean: false");
-});
-
-// === 3. parseConfig ===
-Deno.test("parseConfig - uses defaults for empty object", () => {
-  assertEquals(parseConfig({}), { timeout: 3000, retries: 3, debug: false });
-});
-
-Deno.test("parseConfig - uses provided values", () => {
-  assertEquals(parseConfig({ timeout: 5000, retries: 5, debug: true }), {
-    timeout: 5000,
-    retries: 5,
-    debug: true,
-  });
-});
-
-Deno.test("parseConfig - preserves zero values (not falsy default)", () => {
-  assertEquals(parseConfig({ retries: 0 }).retries, 0);
-  assertEquals(parseConfig({ timeout: 0 }).timeout, 0);
-});
-
-Deno.test("parseConfig - handles null as 'use default'", () => {
-  assertEquals(parseConfig({ retries: null }).retries, 3);
-});
-
-// === 4. formatCurrency ===
-Deno.test("formatCurrency - USD format", () => {
-  assertEquals(formatCurrency(1234.56, "USD"), "$1,234.56");
-  assertEquals(formatCurrency(0, "USD"), "$0.00");
-});
-
-Deno.test("formatCurrency - EUR format", () => {
-  assertEquals(formatCurrency(1234.56, "EUR"), "€1.234,56");
-});
-
-Deno.test("formatCurrency - BDT format", () => {
-  assertEquals(formatCurrency(1234.56, "BDT"), "৳1,234.56");
-});
-
-// === 5. safeJsonParse ===
-Deno.test("safeJsonParse - parses valid JSON", () => {
-  assertEquals(safeJsonParse('{"a": 1}'), { a: 1 });
-  assertEquals(safeJsonParse("[1, 2, 3]"), [1, 2, 3]);
-  assertEquals(safeJsonParse("null"), null);
-  assertEquals(safeJsonParse('"hello"'), "hello");
-});
-
-Deno.test("safeJsonParse - returns null for invalid JSON", () => {
-  assertEquals(safeJsonParse("not json"), null);
-  assertEquals(safeJsonParse("{invalid}"), null);
-  assertEquals(safeJsonParse(""), null);
-});
-
-// === 6. getProperty ===
-Deno.test("getProperty - returns existing property", () => {
-  assertEquals(getProperty({ a: 1, b: 2 }, "a", 0), 1);
-  assertEquals(getProperty({ name: "Alice" }, "name", "unknown"), "Alice");
-});
-
-Deno.test("getProperty - returns default for missing property", () => {
-  assertEquals(getProperty({ a: 1 }, "b", 999), 999);
-  assertEquals(getProperty({}, "x", "default"), "default");
-});
-
-Deno.test("getProperty - handles undefined value vs missing key", () => {
-  // Key exists but value is undefined — should return default
-  assertEquals(getProperty({ a: undefined } as Record<string, number | undefined>, "a", 42), 42);
-});
-
-// === 7. getStatusMessage ===
-Deno.test("getStatusMessage - returns message for each status", () => {
-  assertEquals(getStatusMessage("pending"), "Your request is pending review");
-  assertEquals(getStatusMessage("approved"), "Your request has been approved");
-  assertEquals(getStatusMessage("rejected"), "Your request has been rejected");
-});
-
-// === 8. buildQuery ===
-Deno.test("buildQuery - basic SELECT", () => {
-  assertEquals(buildQuery("users", ["id", "name"]), "SELECT id, name FROM users");
-});
-
-Deno.test("buildQuery - with WHERE clause", () => {
+// === Exercise 2: null vs undefined ===
+Deno.test("ex2a - middleName is string or undefined", () => {
+  // Should be undefined (not assigned) or a string
   assertEquals(
-    buildQuery("orders", ["id", "total"], "status = 'active'"),
-    "SELECT id, total FROM orders WHERE status = 'active'"
+    ex2a_middleName === undefined || typeof ex2a_middleName === "string",
+    true
   );
 });
 
-Deno.test("buildQuery - rejects invalid table name", () => {
-  assertThrows(() => buildQuery("users; DROP TABLE", ["id"]));
-  assertThrows(() => buildQuery("user-table", ["id"])); // hyphen not allowed
+Deno.test("ex2b - nickname is string or null", () => {
+  assertEquals(
+    ex2b_nickname === null || typeof ex2b_nickname === "string",
+    true
+  );
 });
 
-Deno.test("buildQuery - rejects invalid column name", () => {
-  assertThrows(() => buildQuery("users", ["id", "name; --"]));
+Deno.test("ex2c - converted undefined to null", () => {
+  assertEquals(ex2c_user, null);
+});
+
+// === Exercise 3: Template Literals ===
+Deno.test("ex3 - receipt uses template literal correctly", () => {
+  assertEquals(ex3_receipt, "2x TypeScript Course = $99.98");
+});
+
+// === Exercise 4: typeof operator ===
+Deno.test("ex4 - typeof string", () => {
+  assertEquals(ex4_type1, "string");
+});
+
+Deno.test("ex4 - typeof number", () => {
+  assertEquals(ex4_type2, "number");
+});
+
+Deno.test("ex4 - typeof boolean", () => {
+  assertEquals(ex4_type3, "boolean");
+});
+
+Deno.test("ex4 - typeof null (the gotcha!)", () => {
+  // This is a famous JavaScript quirk - typeof null returns "object"
+  assertEquals(ex4_type4, "object");
+});
+
+Deno.test("ex4 - typeof undefined", () => {
+  assertEquals(ex4_type5, "undefined");
+});
+
+// === Exercise 5: Type Inference ===
+Deno.test("ex5a - greeting value is correct", () => {
+  assertEquals(ex5a_greeting, "hello");
+});
+
+Deno.test("ex5b - counter is a number", () => {
+  assertEquals(typeof ex5b_counter, "number");
+  assertEquals(ex5b_counter, 0);
+});
+
+Deno.test("ex5c - numbers array has correct values", () => {
+  assertEquals(ex5c_numbers, [1, 2, 3]);
+  // Inferred type is number[]
+});
+
+Deno.test("ex5d - mixed array has correct values", () => {
+  assertEquals(ex5d_mixed, [1, "two", 3]);
+  // Inferred type is (string | number)[]
+});
+
+// === Exercise 6: Equality ===
+Deno.test("ex6a - null == undefined (loose equality)", () => {
+  assertEquals(ex6a_looseEqual, true); // They ARE loosely equal
+});
+
+Deno.test("ex6b - null === undefined (strict equality)", () => {
+  assertEquals(ex6b_strictEqual, false); // They are NOT strictly equal
+});
+
+Deno.test("ex6c - null == 0", () => {
+  assertEquals(ex6c_nullZero, false); // null is only loosely equal to undefined
 });
