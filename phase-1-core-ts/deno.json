@@ -4,6 +4,8 @@
     "noUncheckedIndexedAccess": true
   },
   "tasks": {
+    "test": "deno test",
+    "test:01": "deno test 01-variables-types/",
     "01": "deno run 01-variables-types/main.ts",
     "02": "deno run 02-functions/main.ts",
     "03": "deno run 03-objects-interfaces/main.ts",
